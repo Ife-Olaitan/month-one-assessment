@@ -1,0 +1,27 @@
+# ========================================
+# TechCorp AWS Infrastructure Variables
+# ========================================
+# Copy this file to terraform.tfvars and update with your actual values
+# Command: cp terraform.tfvars.example terraform.tfvars
+
+# General Configuration
+# ---------------------
+aws_region = "eu-west-2"  # Change to your preferred AWS region (e.g., us-east-1, ap-south-1)
+name       = "techcorp"   # Project name prefix for all resources
+
+# VPC Network Configuration
+# --------------------------
+vpc_cidr             = "10.0.0.0/16"                    # VPC CIDR block
+public_subnet_cidrs  = ["10.0.1.0/24", "10.0.2.0/24"]   # Public subnets (must be within VPC CIDR)
+private_subnet_cidrs = ["10.0.3.0/24", "10.0.4.0/24"]   # Private subnets (must be within VPC CIDR)
+
+# Security Configuration
+# -----------------------
+allowed_ssh_ip = "YOUR_IP_ADDRESS/32"  # Replace with your public IP (e.g., 203.0.113.1/32)
+                                       # Find your IP: curl ifconfig.me
+key_name       = "your-keypair-name"   # Name of your AWS EC2 key pair (without .pem extension)
+
+# Compute Configuration
+# ----------------------
+instance_type    = "t3.micro"  # Instance type for bastion and web servers
+db_instance_type = "t3.small"  # Instance type for database server
